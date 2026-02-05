@@ -1,0 +1,95 @@
+<div class="address-section" *ngIf="customerData; else loading">
+    <div class="title">
+        <h3>Select Saved Address</h3>
+        <h6 *ngIf="customerData.address?.length > 0">You’ve added some addresses before. Select one below.</h6>
+        <h6 *ngIf="customerData.address?.length === 0">No saved addresses found. Please add one to continue.</h6>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6" *ngFor="let addr of customerData.address">
+            <div class="address-box" [class.active-address]="selectedAddressId === addr.addressId">
+                <div class="address-title">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="ri-home-4-fill icon"></i>
+                        <h6>{{ addr.area }}</h6>
+                    </div>
+                    <a (click)="openEdit(addr)" href="#address-modal" data-bs-toggle="modal" class="edit-btn">Edit</a>
+                </div>
+                <div class="address-details">
+                    <h6>{{ addr.flatNo }}, {{ addr.street }}, {{ addr.area }}, {{ addr.emirates }}, {{ addr.country }}
+                    </h6>
+                    <h6 class="phone-number">{{ customerData.phone }}</h6>
+                    <div class="option-section">
+                        <button (click)="selectForDelivery(addr.addressId)" class="btn gray-btn rounded-2 mt-0">Deliver
+                            Here</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="address-box new-address-box d-flex align-items-center justify-content-center"
+                style="min-height: 180px; border: 2px dashed #ddd; cursor: pointer;">
+                <button (click)="openAdd()" class="btn theme-outline rounded-2" data-bs-toggle="modal"
+                    data-bs-target="#address-modal"> <i class="ri-add-line"></i> Add New Address
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #loading>
+    <div class="text-center py-5">
+        <div class="spinner-border theme-color" role="status"></div>
+        <p>Loading addresses...</p>
+    </div>
+</ng-template>
+
+
+<div class="modal fade" id="address-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5">{{ addressForm.addressId ? 'Edit' : 'Add' }} Address</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Flat / Villa No</label>
+                        <input type="text" name="flat" [(ngModel)]="addressForm.flatNo" class="form-control"
+                            placeholder="123">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Street</label>
+                        <input type="text" name="street" [(ngModel)]="addressForm.street" class="form-control"
+                            placeholder="Street Name">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Area / Landmark</label>
+                        <input type="text" name="area" [(ngModel)]="addressForm.area" class="form-control"
+                            placeholder="Area">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Emirates</label>
+                        <select name="emirates" [(ngModel)]="addressForm.emiratesId" class="form-select">
+                            <option value="0" disabled selected>Select Emirate</option>
+                            <option *ngFor="let em of locationData?.emirates" [value]="em.emiratesId">
+                                {{ em.name }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Country</label>
+                        <input type="text" class="form-control" value="UAE" readonly>
+                        <input type="hidden" name="countryId" [(ngModel)]="addressForm.countryId">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn gray-btn" data-bs-dismiss="modal">CANCEL</button>
+                <button (click)="onSubmit()" class="btn theme-btn" data-bs-dismiss="modal">SUBMIT</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="login-data">
+    <form class="auth-form" (ngSubmit)="onLoginSubmit()">
+        <div *ngIf="errorMessage" class="alert alert-danger small py-2">
+            {{ errorMessage }}
+        </div>
+
+        <div class="form-input mb-3">
+            <input type="email" [(ngModel)]="loginData.email" name="email" class="form-control"
+                placeholder="Enter your email" required>
+            <i class="ri-mail-line"></i>
+        </div>
+        <div class="form-input mb-3">
+            <input type="password" [(ngModel)]="loginData.password" name="password" class="form-control"
+                placeholder="Enter your password" required>
+            <i class="ri-lock-password-line"></i>
+        </div>
+
+        <button type="submit" class="btn theme-btn submit-btn w-100 rounded-2">CONTINUE</button>
+    </form>
+</div>

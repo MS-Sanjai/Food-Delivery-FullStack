@@ -1,0 +1,112 @@
+<div class="my-order-content">
+    <div class="title">
+        <div class="loader-line"></div>
+        <h3>My Order</h3>
+    </div>
+
+    <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border theme-color" role="status"></div>
+    </div>
+
+    <ul class="order-box-list" *ngIf="!loading">
+        <li *ngFor="let order of orders">
+            <div class="order-box">
+                <div class="order-box-content">
+                    <div class="brand-icon">
+                        <img class="img-fluid icon"
+                            [src]="order.restaurantLogo ? 'http://localhost:5164' + order.restaurantLogo : 'assets/images/icons/brand2.png'"
+                            alt="brand">
+                    </div>
+                    <div class="order-details">
+                        <div class="d-flex align-items-center justify-content-between w-100">
+                            <h5 class="brand-name dark-text fw-medium">{{ order.restaurantName }}</h5>
+                            <h6 class="fw-medium content-color text-end">
+                                {{ order.orderDate | date:'medium' }}
+                            </h6>
+                        </div>
+                        <h6 class="fw-medium dark-text">
+                            <span class="fw-normal content-color">Transaction Id : </span>
+                            {{ order.transactionId }}
+                        </h6>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mt-sm-3 mt-2">
+                    <h6 class="fw-medium dark-text">
+                        <span class="fw-normal content-color">Total Amount :</span>
+                        AED {{ order.totalAmount | number:'1.2-2' }}
+                    </h6>
+                    <a (click)="viewDetails(order.orderId)" class="btn theme-outline details-btn" data-bs-toggle="modal"
+                        data-bs-target="#order-details-modal">Details</a>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>
+
+
+<div class="modal order-details-modal fade" id="order-details-modal" aria-hidden="true" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" *ngIf="selectedOrder">
+            <div class="modal-header">
+                <h5 class="modal-title fw-medium">Order details #{{selectedOrder.orderId}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="order-details-box">
+                    <div class="order-icon">
+                        <img class="img-fluid icon" src="selectedOrder.restaurantLogo" alt="logo">
+                    </div>
+                    <div class="order-content">
+                        <h5 class="brand-name dark-text fw-medium">{{selectedOrder.restaurantName}}</h5>
+                        <h6 class="order-deliver-label theme-color">{{selectedOrder.orderStatus}}</h6>
+                    </div>
+                </div>
+
+                <div class="delivery-address">
+                    <div class="d-flex align-items-center gap-2 mt-2">
+                        <i class="ri-map-pin-fill theme-color"></i>
+                        <p>{{selectedOrder.street}}, {{selectedOrder.area}}, {{selectedOrder.city}}</p>
+                    </div>
+                </div>
+
+                <div class="delivery-on-going">
+                    <ul class="delivery-list">
+                        <li>
+                            <h6>Id Transaction</h6>
+                            <h5>{{selectedOrder.transactionId || '#ORD' + selectedOrder.orderId}}</h5>
+                        </li>
+                    </ul>
+                </div>
+
+                <ul class="order-list">
+                    <li *ngFor="let item of selectedOrder.items">
+                        <div class="order-content-box">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <h6>{{item.itemName}}</h6>
+                                <h6>AED {{item.price}}</h6>
+                            </div>
+                            <div>
+                                <p>Qty: {{item.quantity}}</p>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="total-amount">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <h6 class="fw-medium dark-text">Total</h6>
+                        <h6 class="fw-medium dark-text">AED {{selectedOrder.totalAmount}}</h6>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <p class="fw-normal content-color">Delivery Charge</p>
+                        <p class="fw-normal content-color">Free</p>
+                    </div>
+                    <div class="grand-amount d-flex align-items-center justify-content-between">
+                        <h6 class="fw-medium dark-text">Grand Total</h6>
+                        <h6 class="fw-medium dark-text">AED {{selectedOrder.totalAmount}}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

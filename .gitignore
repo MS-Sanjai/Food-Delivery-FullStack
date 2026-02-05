@@ -1,0 +1,15 @@
+# Ignore Angular temporary files
+**/node_modules/
+**/.angular/
+**/dist/
+
+# Ignore .NET temporary files
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+
+# Ignore environment/secret files
+.env
+appsettings.Development.json

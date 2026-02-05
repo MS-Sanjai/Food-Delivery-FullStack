@@ -1,0 +1,69 @@
+<section class="restaurant-list section-b-space ratio3_2">
+  <div class="container">
+    <div class="title restaurant-title pb-0 w-border">
+      <h2>Featured Restaurants</h2>
+      <ul class="nav nav-pills restaurant-tab tab-style2 border-0 w-100 m-0">
+        <li class="nav-item">
+          <button class="nav-link" [class.active]="activeTab === 'Fast Delivery'" (click)="filterBy('Fast Delivery')">
+            Fast Delivery
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" [class.active]="activeTab === 'Veg'" (click)="filterBy('Veg')">
+            Pure Veg
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" [class.active]="activeTab === 'Non-Veg'" (click)="filterBy('Non-Veg')">
+            Non-Veg
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="tab-content restaurant-content mt-4">
+      <div class="row g-lg-4 g-3" *ngIf="!isLoading">
+
+        <div class="col-xl-3 col-lg-4 col-sm-6" *ngFor="let res of filteredRestaurants">
+          <div class="vertical-product-box" (click)="openMenu(res)" style="cursor: pointer;">
+
+            <div class="vertical-product-box-img">
+              <a href="javascript:void(0)">
+                <img class="product-img-top w-100 bg-img" [src]="res.restaurantImageUrl" alt="logo">
+              </a>
+              <div class="offers" *ngIf="res.specialOffer">
+                <h4>{{ res.specialOffer }} OFF</h4>
+              </div>
+            </div>
+
+            <div class="vertical-product-body">
+              <div class="d-flex align-items-center justify-content-between mt-sm-3 mt-2">
+                <h4>{{ res.restaurantName }}</h4>
+                <h6 class="rating-star">
+                  <span class="star"><i class="ri-star-s-fill"></i></span> 4.0
+                </h6>
+              </div>
+              <h5 class="product-items">{{ res.itemType }} • {{ res.location }}</h5>
+              <div class="location-distance d-flex align-items-center justify-content-between pt-sm-3 pt-2">
+                <h5 class="place">{{ res.street }}</h5>
+                <ul class="distance">
+                  <li><i class="ri-map-pin-fill icon"></i> {{ res.emirates }}</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="col-12 text-center py-5" *ngIf="filteredRestaurants.length === 0">
+          <p class="text-muted">No restaurants found for the "{{ activeTab }}" category.</p>
+        </div>
+
+      </div>
+
+      <div class="text-center py-5" *ngIf="isLoading">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>

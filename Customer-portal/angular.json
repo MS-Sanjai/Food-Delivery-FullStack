@@ -1,0 +1,157 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "Customer-portal": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:class": {
+          "skipTests": true
+        },
+        "@schematics/angular:component": {
+          "skipTests": true
+        },
+        "@schematics/angular:directive": {
+          "skipTests": true
+        },
+        "@schematics/angular:guard": {
+          "skipTests": true
+        },
+        "@schematics/angular:interceptor": {
+          "skipTests": true
+        },
+        "@schematics/angular:pipe": {
+          "skipTests": true
+        },
+        "@schematics/angular:resolver": {
+          "skipTests": true
+        },
+        "@schematics/angular:service": {
+          "skipTests": true
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/customer-portal",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "polyfills": [
+              "zone.js",
+              "@angular/localize/init"
+            ],
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "src/styles.css",
+              "public/assets/css/vendors/aos.css",
+              "public/assets/css/vendors/bootstrap.rtl.css",
+              "public/assets/css/vendors/bootstrap.css",
+              "public/assets/css/vendors/remixicon.css",
+              "public/assets/css/vendors/swiper-bundle.min.css",
+              "public/assets/css/animate.min.css",
+              "public/assets/css/fancybox.css",
+              "public/assets/css/style.css",
+              "public/assets/fonts/remixicon.css",
+              "node_modules/maplibre-gl/dist/maplibre-gl.css"
+            ],
+            "scripts": [
+              "public/assets/js/aos.js",
+              "public/assets/js/bootstrap.bundle.min.js",
+              "public/assets/js/custom-swiper.js",
+              "public/assets/js/fancybox.js",
+              "public/assets/js/footer-accordion.js",
+              "public/assets/js/loader.js",
+              "public/assets/js/menu-button.js",
+              "public/assets/js/otp.js",
+              "public/assets/js/route-map.js",
+              "public/assets/js/script.js",
+              "public/assets/js/sidebar-toggle.js",
+              "public/assets/js/swiper-bundle.min.js",
+              "public/assets/js/timer.js",
+              "public/assets/js/toast.js"
+            ],
+            "server": "src/main.server.ts",
+            "prerender": false,
+            "ssr": false
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kB",
+                  "maximumError": "4kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "Customer-portal:build:production"
+            },
+            "development": {
+              "buildTarget": "Customer-portal:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing",
+              "@angular/localize/init"
+            ],
+            "tsConfig": "tsconfig.spec.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.css"
+             
+
+            ],
+            "scripts": []
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": "14be0031-bf95-4943-93a6-0316b977c750"
+  }
+}

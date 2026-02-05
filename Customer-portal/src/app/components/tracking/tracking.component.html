@@ -1,0 +1,135 @@
+<div class="container-fluid py-3 py-md-5" *ngIf="order">
+  <div class="tracking-card mx-auto">
+
+    <div class="tracking-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div class="order-info">
+        <span class="order-label text-uppercase text-muted">Order ID</span>
+        <h4 class="order-number mb-0 fw-bold">#{{ order.orderId }}</h4>
+        <p class="restaurant-name mb-0 text-muted"><i class="ri-store-2-line"></i> {{ order.restaurantName }}</p>
+      </div>
+      <div class="status-pill text-center" [class.status-completed]="order.orderStatus === 'Completed'"
+        [class.status-pending]="order.orderStatus === 'Pending'"
+        [class.status-active]="['Accepted', 'Preparing', 'Ready', 'Pickedup'].includes(order.orderStatus)">
+        {{ order.orderStatus }}
+      </div>
+    </div>
+    <div class="order-progress-container">
+      <div class="progress-track">
+        <div class="step-line"></div>
+        <div class="step-line-fill" [style.width]="getStepProgress()"></div>
+        <div class="steps-wrapper">
+          <div class="steps">
+            <div class="step-item" [class.active]="isStepActive('Placed')">
+              <div class="step-icon"><i class="ri-checkbox-circle-fill"></i></div>
+              <div class="step-label">
+                <h6>Confirmed</h6>
+                <div class="time-stamp" *ngIf="order.confirmedAt">
+                  <small>{{ order.confirmedAt | date:'hh:mm a' }}</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item" [class.active]="isStepActive('Preparing')">
+              <div class="step-icon"><i class="ri-restaurant-2-fill"></i></div>
+              <div class="step-label">
+                <h6>Preparing</h6>
+              </div>
+            </div>
+
+            <div class="step-item" [class.active]="isStepActive('Ready')">
+              <div class="step-icon"><i class="ri-goblet-fill"></i></div>
+              <div class="step-label">
+                <h6>Ready</h6>
+                <div class="time-stamp" *ngIf="order.readyAt">
+                  <small>{{ order.readyAt | date:'hh:mm a' }}</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item" [class.active]="isStepActive('Pickedup')">
+              <div class="step-icon"><i class="ri-handbag-fill"></i></div>
+              <div class="step-label">
+                <h6>Picked Up</h6>
+                <div class="time-stamp" *ngIf="order.pickedUpAt">
+                  <small>{{ order.pickedUpAt | date:'hh:mm a' }}</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item" [class.active]="isStepActive('Completed')">
+              <div class="step-icon"><i class="ri-home-7-fill"></i></div>
+              <div class="step-label">
+                <h6>Delivered</h6>
+                <div class="time-stamp" *ngIf="order.deliveredAt">
+                  <small>{{ order.deliveredAt | date:'hh:mm a' }}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <div class="col-lg-7 order-2 order-lg-1">
+        <div class="map-wrapper shadow-sm border">
+          <app-modern-map></app-modern-map>
+        </div>
+      </div>
+
+      <div class="col-lg-5 order-1 order-lg-2">
+        <div class="details-section h-100">
+
+          <div class="info-card driver-info mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="driver-avatar-wrapper">
+                <img src="assets/images/icons/driver-avatar.png" class="driver-img" alt="Driver"
+                  onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'">
+                <div class="online-indicator" *ngIf="order.deliveryPersonName"></div>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="mb-0 fw-bold">{{ order.deliveryPersonName || 'Assigning Rider...' }}</h6>
+                <div *ngIf="order.deliveryPersonPhone" class="text-muted small">
+                  <i class="ri-phone-line"></i> {{ order.deliveryPersonPhone }}
+                </div>
+                <div class="mt-1">
+                  <small class="text-success blink fw-bold" *ngIf="order.orderStatus === 'Pickedup'">
+                    Rider is on the way!
+                  </small>
+                  <small class="text-primary fw-bold" *ngIf="order.orderStatus === 'Ready'">
+                    Rider is at the restaurant
+                  </small>
+                  <small class="text-muted" *ngIf="['Pending', 'Accepted', 'Preparing'].includes(order.orderStatus)">
+                    Waiting for kitchen...
+                  </small>
+                </div>
+              </div>
+              <a *ngIf="order.deliveryPersonPhone" [href]="'tel:' + order.deliveryPersonPhone" class="btn-call">
+                <i class="ri-phone-fill"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="info-card delivery-info">
+            <h6 class="section-title text-muted mb-3 fw-bold">DELIVERY ADDRESS</h6>
+            <div class="d-flex gap-3">
+              <div class="pin-icon"><i class="ri-map-pin-2-fill"></i></div>
+              <div class="address-text">
+                <p class="mb-0 fw-bold">{{ order.street }}</p>
+                <p class="mb-0 text-muted small">{{ order.area }}, {{ order.city }}</p>
+                <p class="mb-0 text-muted extra-small">{{ order.emirates }}, {{ order.country }}</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="loader-container">
+  <div class="spinner-border text-danger" role="status"></div>
+  <p class="mt-3 text-muted">Tracking your order...</p>
+</div>

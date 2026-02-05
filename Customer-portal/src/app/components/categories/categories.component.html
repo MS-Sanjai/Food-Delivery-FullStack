@@ -1,0 +1,39 @@
+<img src="assets/images/scooter.png" class="scooter-img img-fluid d-md-inline-block d-none" alt="animation-scooter" />
+
+<div class="container">
+  <div class="title">
+    <h2>Categories</h2>
+    <div class="loader-line"></div>
+    <div class="sub-title">
+      <p>Browse our top categories here to discover different food cuisine.</p>
+    </div>
+  </div>
+
+  <!-- Loading state -->
+  <div *ngIf="isLoading" class="text-center py-5">
+    <p>Loading categories...</p>
+  </div>
+
+  <!-- Error state -->
+  <div *ngIf="error" class="text-center text-danger py-5">
+    {{ error }}
+  </div>
+
+  <!-- Categories slider -->
+  <div class="theme-arrow" *ngIf="!isLoading && !error">
+    <swiper-container class="categories-slider categories-style" slides-per-view="6" space-between="20"
+      navigation="true" breakpoints='{
+        "0": { "slidesPerView": 2 },
+        "576": { "slidesPerView": 3 },
+        "768": { "slidesPerView": 4 },
+        "992": { "slidesPerView": 6 }
+      }'>
+      <swiper-slide *ngFor="let category of categories">
+        <a (click)="onCategoryClick(category.categoryName)" class="food-categories">
+          <img class="img-fluid categories-img" [src]="category.imageUrl" [alt]="category.categoryName" />
+          <h4 class="dark-text">{{ category.categoryName }}</h4>
+        </a>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+</div>

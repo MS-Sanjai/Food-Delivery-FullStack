@@ -1,0 +1,141 @@
+/* Container and Scroll */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #eee;
+  border-radius: 10px;
+}
+
+/* Category Title */
+.category-title {
+  font-weight: 800;
+  border-left: 4px solid #ff6b6b;
+  /* Use your brand color */
+  padding-left: 15px;
+  color: #222;
+}
+
+/* Menu Card Design */
+.menu-item-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #f3f3f3 !important;
+  transition: 0.3s all ease;
+}
+
+.menu-item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+.menu-img-container {
+  height: 100%;
+  min-height: 150px;
+  overflow: hidden;
+}
+
+.section-b-space {
+  padding-bottom: 0;
+}
+
+.menu-item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.menu-item-card:hover .menu-item-img {
+  transform: scale(1.08);
+}
+
+/* Typography */
+.item-name {
+  font-size: 1.1rem;
+  color: #1a1a1a;
+}
+
+.item-desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Custom Button */
+.btn-add-custom {
+  background: white;
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
+  padding: 5px 20px;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.btn-add-custom:hover {
+  background: #ff6b6b;
+  color: white;
+}
+
+/* Sidebar Parent Category */
+.category-nav-link {
+  color: #2d2e32 !important;
+  font-size: 15px;
+  padding: 8px 12px !important;
+  background: transparent !important;
+}
+
+.category-nav-link.active {
+  color: #ff6b6b !important;
+  /* Your theme color */
+}
+
+/* Sidebar Sub-Items */
+.item-sub-menu {
+  border-left: 1px solid #eee;
+  margin-bottom: 10px;
+}
+
+.item-nav-link {
+  font-size: 13px !important;
+  transition: 0.2s all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 15px !important;
+}
+
+.item-nav-link:hover {
+  color: #ff6b6b !important;
+  transform: translateX(5px);
+}
+
+/* Custom Scrollbar for the sidebar if it gets too long */
+.product-sidebar {
+  max-height: 90vh;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.product-sidebar::-webkit-scrollbar {
+  width: 3px;
+}
+
+.product-sidebar::-webkit-scrollbar-thumb {
+  background: #ddd;
+}
+
+/* Badge Tweaks */
+.bg-success-subtle {
+  background-color: #e8f5e9 !important;
+}
+
+.bg-danger-subtle {
+  background-color: #ffebee !important;
+}

@@ -1,0 +1,43 @@
+<div class="change-profile-content" *ngIf="userProfile$ | async as profile; else loading">
+    <div class="title">
+        <div class="loader-line"></div>
+        <h3>Change Profile</h3>
+    </div>
+    <ul class="profile-details-list">
+        <li>
+            <div class="profile-content">
+                <div class="d-flex align-items-center gap-sm-2 gap-1">
+                    <i class="ri-user-3-fill"></i>
+                    <span>Name :</span>
+                </div>
+                <h6>{{ profile.name }}</h6>
+            </div>
+        </li>
+
+        <li>
+            <div class="profile-content">
+                <div class="d-flex align-items-center gap-sm-2 gap-1">
+                    <i class="ri-mail-fill"></i>
+                    <span>Email :</span>
+                </div>
+                <h6>{{ profile.email }}</h6>
+            </div>
+        </li>
+
+        <li>
+            <div class="profile-content">
+                <div class="d-flex align-items-center gap-sm-2 gap-1">
+                    <i class="ri-phone-fill"></i>
+                    <span>Phone Number :</span>
+                </div>
+                <h6>{{ profile.phone || 'Not Provided' }}</h6>
+            </div>
+        </li>
+    </ul>
+</div>
+
+<ng-template #loading>
+    <div class="text-center py-5">
+        <div class="spinner-border theme-color" role="status"></div>
+    </div>
+</ng-template>

@@ -1,0 +1,19 @@
+.vertical-product-box-img {
+    position: relative;
+    width: 100%;
+    height: 220px;           /* ← choose your desired height */
+    overflow: hidden;
+    border-radius: 8px;       /* optional */
+}
+
+.vertical-product-box-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;        /* most popular choice */
+    /* 
+       Alternatives you can try:
+       object-fit: contain;   → shows whole image (may have empty space)
+       object-fit: fill;      → stretches image (usually looks bad)
+    */
+    object-position: center;
+}

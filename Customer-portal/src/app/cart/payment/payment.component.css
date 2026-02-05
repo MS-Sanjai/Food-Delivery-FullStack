@@ -1,0 +1,27 @@
+.stripe-input-container {
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background-color: white;
+    min-height: 45px; /* DO NOT REMOVE THIS */
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+}
+.StripeElement {
+    width: 100%;
+}
+
+.StripeElement--invalid {
+    border-color: #fa755a;
+}
+
+/* This is the class Stripe automatically adds when the input is focused */
+.StripeElement--focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+.accordion-button:not(.collapsed) {
+    background-color: #fff9f0; /* Light theme color */
+    color: var(--theme-color);
+}

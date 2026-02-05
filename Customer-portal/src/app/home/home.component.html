@@ -1,0 +1,127 @@
+<!-- Header section start -->
+<header>
+    <app-header></app-header>
+</header>
+<!-- Header Section end -->
+
+<!-- home section start -->
+<section id="home" class="home-wrapper section-b-space overflow-hidden">
+    <app-home-hero></app-home-hero>
+</section>
+<!-- home section end -->
+
+<!-- categories section starts -->
+<section class="categories-section section-b-space" *ngIf="!isSearchMode">
+    <app-categories></app-categories>
+</section>
+<!-- categories section end -->
+
+<!-- banner section starts -->
+<!-- <section class="banner-section section-b-space">
+        <app-banner></app-banner>
+    </section> -->
+<!-- banner section end -->
+
+<!-- brand section starts -->
+<!-- <section class="brand-section section-b-space">
+       <app-brands></app-brands>
+    </section> -->
+<!-- brand section end -->
+
+<!-- popular restaurant section starts -->
+<!-- <section class="popular-restaurant banner-section section-b-space ratio3_2 overflow-hidden">
+      <app-popular-restaurants></app-popular-restaurants>
+    </section> -->
+<!-- popular restaurant section end -->
+
+<!-- Featured Restaurants section starts -->
+<section id="featured-section" class="restaurant-list section-b-space ratio3_2">
+    <app-featured-restaurants></app-featured-restaurants>
+</section>
+<!-- featured Restaurants section end -->
+
+<!-- app section starts -->
+<!-- <section class="app-section">
+        <div class="container">
+            <div class="d-flex align-items-center">
+                <div class="app-img">
+                    <img class="img-fluid phone" src="assets/images/service-phone.png" alt="app-phone">
+                </div>
+                <div class="app-content">
+                    <h2>Zomo App : Online & Mobile Ordering</h2>
+                    <h5>
+                        Get the app for free and place takeout orders online whenever you
+                        want.
+                    </h5>
+                    <div class="app-buttons d-flex align-items-center gap-3">
+                        <a href="https://www.apple.com/in/app-store/">
+                            <img class="img-fluid app-btn" src="assets/images/svg/app-store.svg" alt="app-store">
+                        </a>
+                        <a href="https://play.google.com/store/apps">
+                            <img class="img-fluid app-btn" src="assets/images/svg/google-play.svg" alt="google-play">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+<!-- app section end -->
+
+<!-- footer section starts -->
+<footer class="footer-section section-t-space">
+    <app-footer></app-footer>
+</footer>
+<!-- footer section end -->
+
+<!-- mobile fix menu start -->
+<!-- <div class="mobile-menu d-md-none d-block mobile-cart">
+
+</div> -->
+<!-- mobile fix menu end -->
+
+
+<!-- location offcanvas start -->
+<div class="modal fade location-modal" id="location" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-semibold">Select a Location</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <a href="javascript:void(0)" class="current-location" (click)="useCurrentLocation()">
+                    <div class="current-address">
+                        <i class="ri-focus-3-line focus"></i>
+                        <div>
+                            <h5>Use current-location</h5>
+                            <h6>Click to detect your current position</h6>
+                        </div>
+                    </div>
+                    <i class="ri-arrow-right-s-line arrow"></i>
+                </a>
+
+                <h5 class="mt-sm-3 mt-2 fw-medium recent-title dark-text" *ngIf="savedAddresses.length > 0">
+                    Saved Addresses
+                </h5>
+
+                <div class="saved-location-list" style="max-height: 200px; overflow-y: auto;">
+                    <a href="javascript:void(0)" class="recent-location" *ngFor="let addr of savedAddresses"
+                        (click)="selectSavedAddress(addr)" data-bs-dismiss="modal">
+                        <div class="recant-address">
+                            <i class="ri-map-pin-line theme-color"></i>
+                            <div>
+                                <h5>{{ addr.addressLine1 || addr.street }}</h5>
+                                <h6>{{ addr.city }}</h6>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="javascript:void(0)" class="btn gray-btn" data-bs-dismiss="modal">Close</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- location offcanvas end -->
+

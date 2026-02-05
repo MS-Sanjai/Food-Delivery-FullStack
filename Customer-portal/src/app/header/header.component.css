@@ -1,0 +1,20 @@
+/* header.component.css */
+
+/* Ensure the modal content is above the dark backdrop */
+.location-modal {
+    z-index: 1060 !important;
+}
+
+/* Ensure the backdrop doesn't cover the modal */
+::ng-deep .modal-backdrop {
+    z-index: 1050 !important;
+}
+
+/* Optional: improve the look of the scrollable saved addresses */
+.saved-location-list::-webkit-scrollbar {
+    width: 4px;
+}
+.saved-location-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}

@@ -1,0 +1,40 @@
+<div class="login-data">
+    <form class="auth-form">
+        <div class="form-input mb-3">
+            <input type="text" [(ngModel)]="signupData.fullName" name="fullName" class="form-control"
+                placeholder="Enter your name">
+            <i class="ri-user-3-line"></i>
+        </div>
+
+        <div class="form-input mb-3">
+            <input type="email" [(ngModel)]="signupData.email" name="email" class="form-control"
+                placeholder="Enter your email">
+            <i class="ri-mail-line"></i>
+        </div>
+
+        <div class="form-input mb-3">
+            <input type="tel" [(ngModel)]="signupData.phone" name="phone" class="form-control"
+                placeholder="Enter your phone number">
+            <i class="ri-phone-line"></i>
+        </div>
+
+        <div class="form-input mb-3">
+            <input type="password" [(ngModel)]="signupData.password" name="password" class="form-control"
+                placeholder="Enter your password">
+            <i class="ri-lock-password-line"></i>
+        </div>
+
+        <button type="button" (click)="onRegisterSubmit()" class="btn theme-btn submit-btn w-100 rounded-2">
+            CONTINUE
+        </button>
+
+        <button type="button" (click)="goBack()" class="btn btn-link btn-sm w-100 mt-2 text-muted">
+            Back
+        </button>
+
+        <p class="fw-normal content-color mt-3 text-center small">
+            By creating an account, I accept the
+            <span class="fw-semibold">Terms & Conditions & Privacy Policy</span>
+        </p>
+    </form>
+</div>

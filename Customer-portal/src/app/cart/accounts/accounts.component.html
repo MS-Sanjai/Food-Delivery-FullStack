@@ -1,0 +1,112 @@
+<div class="container">
+    <div class="layout-sec">
+        <div class="row g-lg-4 g-4">
+            <div class="col-lg-10">
+                <div class="process-section">
+                    <ul class="process-list">
+                        <li [class.active]="currentStep >= 1">
+                            <div class="process-icon"><img class="img-fluid icon" src="assets/images/svg/user.svg">
+                            </div>
+                            <h6>Account</h6>
+                        </li>
+                        <li [class.active]="currentStep >= 2">
+                            <div class="process-icon"><img class="img-fluid icon" src="assets/images/svg/location.svg">
+                            </div>
+                            <h6>Address</h6>
+                        </li>
+                        <li [class.active]="currentStep >= 3">
+                            <div class="process-icon"><img class="img-fluid icon"
+                                    src="assets/images/svg/wallet-add.svg"></div>
+                            <h6>Payment</h6>
+                        </li>
+                        <li [class.active]="currentStep >= 4">
+                            <div class="process-icon"><img class="img-fluid icon" src="assets/images/svg/verify.svg">
+                            </div>
+                            <h6>Confirm</h6>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="account-part text-center" *ngIf="currentStep === 1">
+                    <img class="img-fluid account-img mb-3" src="assets/images/account.svg" alt="account">
+                    <div class="title mb-0">
+                        <h3>Account</h3>
+                        <p>To place your order now, log in to your existing account or sign up</p>
+                        <div class="account-btn d-flex justify-content-center gap-2">
+                            <button (click)="openAuthModal('signin')" class="btn theme-outline mt-0">SIGN IN</button>
+                            <button (click)="openAuthModal('signup')" class="btn theme-outline mt-0">SIGN UP</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="address-section" *ngIf="currentStep === 2">
+                    <app-address [customerId]="loggedInCustomerId" (onAddressSelected)="handleAddressSelection($event)">
+                    </app-address>
+                </div>
+                <div class="payment-section" *ngIf="currentStep === 3">
+                    <app-payment [customerId]="loggedInCustomerId" [addressId]="selectedAddressData?.addressId"
+                        (onPaymentComplete)="handleOrderSuccess($event)" (onBack)="currentStep = 2">
+                    </app-payment>
+                </div>
+                <div class="account-part confirm-part" *ngIf="currentStep==4">
+                    <img class="img-fluid account-img w-25" src="assets/images/gif/confirm.gif" alt="confirm">
+                    <h3>Your order has been successfully placed</h3>
+                    <p>
+                        Sit and relax while your order is being worked on. It’ll take
+                        5 min before you get it.
+                    </p>
+                    <div class="account-btn d-flex justify-content-center gap-2">
+                        <a (click)="trackOrder()" class="btn theme-btn mt-0">TRACK ORDER</a>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-address-box col-lg-2" *ngIf="selectedAddressData">
+                <div class="add-img">
+                    <img class="img-fluid img" src="assets/images/home.png" alt="home">
+                </div>
+                <div class="add-content">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <h5 class="dark-text deliver-place">
+                            Deliver to : {{ selectedAddressData.area }}
+                        </h5>
+                        <a href="javascript:void(0)" (click)="currentStep = 2" class="change-add">Change</a>
+                    </div>
+                    <h6 class="address mt-2 content-color">
+                        {{ selectedAddressData.flatNo }}, {{ selectedAddressData.street }}, {{
+                        selectedAddressData.emirates }}
+                    </h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body p-4">
+                <button type="button" class="btn-close float-end" data-bs-dismiss="modal"></button>
+
+                <ul class="nav nav-tabs tab-style1 mb-4" id="authTab" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link" [class.active]="activeTab === 'signin'"
+                            (click)="activeTab = 'signin'">Sign In</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" [class.active]="activeTab === 'signup'"
+                            (click)="activeTab = 'signup'">Sign Up</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div *ngIf="activeTab === 'signin'">
+                        <app-sign-in-form (onLoginSuccess)="handleSuccess($event)"></app-sign-in-form>
+                    </div>
+                    <div *ngIf="activeTab === 'signup'">
+                        <app-sign-up-form (onRegisterSuccess)="handleSuccess($event)"></app-sign-up-form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
